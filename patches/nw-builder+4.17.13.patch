@@ -1,0 +1,23 @@
+diff --git a/node_modules/nw-builder/src/bld/osx.js b/node_modules/nw-builder/src/bld/osx.js
+index dae8396..655109c 100644
+--- a/node_modules/nw-builder/src/bld/osx.js
++++ b/node_modules/nw-builder/src/bld/osx.js
+@@ -69,10 +69,15 @@ export default async function setOsxConfig({ version, app, outDir, releaseInfo }
+     );
+ 
+     /* Rename all Helper apps */
+-    const helperBaseDir = path.resolve(
++    const versionsDir = path.resolve(
+       outApp,
+-      'Contents/Frameworks/nwjs Framework.framework/Versions',
+-      chromiumVersion,
++      'Contents/Frameworks/nwjs Framework.framework/Versions'
++    );
++    const versionsList = await fs.promises.readdir(versionsDir);
++    const actualVersion = versionsList.find(v => v !== 'Current' && !v.startsWith('.'));
++    const helperBaseDir = path.resolve(
++      versionsDir,
++      actualVersion || chromiumVersion,
+       'Helpers/'
+     );
+ 
